@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Django spezifisch
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+local_settings.py
+
+# Sensitive Daten (EXTREM WICHTIG!)
+.env
+.env.prod
+secrets.json
+
+# Docker
+.docker/
+# Falls du lokale Overrides nutzt, die nicht ins Repo sollen:
+docker-compose.override.yml
+
+# IDEs und Editoren
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

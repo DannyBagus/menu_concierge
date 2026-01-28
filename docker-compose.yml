@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: menu_concierge
+    restart: always
+    # Wir nutzen Gunicorn wie im Dockerfile definiert
+    
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - ./db.sqlite3:/app/db.sqlite3
+
+    # Ports nach außen brauchen wir nicht mehr, da Traefik intern routet
+    # Aber für lokales Debugging lassen wir ihn auf 8085 (optional)
+    ports:
+      - "8085:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      - DEBUG=False
+      # WICHTIG: Die neue Domain muss hier rein
+      - ALLOWED_HOSTS=menu.raowy.ch,localhost,127.0.0.1,192.168.0.30,brainbug
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+      - SECURE_PROXY_SSL_HEADER=True
+
+    networks:
+      - "daniel_default"
+
+    labels:
+      - "traefik.enable=true"
+      
+      # Router Konfiguration für HTTPS
+      - "traefik.http.routers.menu-concierge.entrypoints=websecure"
+      - "traefik.http.routers.menu-concierge.rule=Host(`menu.raowy.ch`)"
+      
+      # TLS via Cloudflare (Dein cfresolver)
+      - "traefik.http.routers.menu-concierge.tls=true"
+      - "traefik.http.routers.menu-concierge.tls.certresolver=cfresolver"
+      
+      # Wildcard Strategie für deine Domain
+      - "traefik.http.routers.menu-concierge.tls.domains[0].main=raowy.ch"
+      - "traefik.http.routers.menu-concierge.tls.domains[0].sans=*.raowy.ch"
+      
+      # Interner Port des Gunicorn-Servers
+      - "traefik.http.services.menu-concierge.loadbalancer.server.port=8000"
+
+volumes:
+  static_volume:
+
+networks:
+  daniel_default:
+    external: true
+    name: "daniel_default"

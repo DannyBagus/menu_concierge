@@ -1,0 +1,9 @@
+venv/
+*.pyc
+__pycache__/
+.env
+db.sqlite3
+.git/
+coop_browser_session/
+*.png
+*.html

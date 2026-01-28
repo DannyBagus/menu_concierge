@@ -1,0 +1,34 @@
+<div id="meal-{{ meal.id }}" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 items-start transition-all hover:shadow-md">
+    <div class="flex-1">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Menüvorschlag</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">{{ meal.title }}</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">{{ meal.description }}</p>
+        
+        <details class="text-sm text-gray-500">
+            <summary class="cursor-pointer hover:text-indigo-600 font-medium">Rezept & Zutaten anzeigen</summary>
+            <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                <h4 class="font-bold mb-2">Zutaten:</h4>
+                <ul class="list-disc list-inside mb-4">
+                    {% for ing in meal.ingredients.all %}
+                    <li>{{ ing.amount }} {{ ing.name }}</li>
+                    {% endfor %}
+                </ul>
+                <h4 class="font-bold mb-2">Anleitung:</h4>
+                <p class="whitespace-pre-line">{{ meal.recipe_instructions }}</p>
+            </div>
+        </details>
+    </div>
+
+    <button hx-get="{% url 'swap_meal' meal.id %}" 
+            hx-target="#meal-{{ meal.id }}" 
+            hx-swap="outerHTML"
+            hx-indicator="#loading"
+            class="shrink-0 p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition"
+            title="Dieses Gericht austauschen">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+    </button>
+</div>
