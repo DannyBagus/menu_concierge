@@ -8,10 +8,14 @@ import re
 from django.template.loader import get_template
 from xhtml2pdf import pisa
 
-@login_required
 def index(request):
-    """Hauptseite: Lädt die letzten 15 Pläne des Users für die Sidebar."""
-    history = MealPlan.objects.filter(user=request.user).order_by('-created_at')[:15]
+    # Initialisiere history als leere Liste für Gäste
+    history = []
+    
+    # Nur wenn der User eingeloggt ist, suchen wir in der Datenbank
+    if request.user.is_authenticated:
+        history = MealPlan.objects.filter(user=request.user).order_by('-created_at')
+    
     return render(request, 'core/index.html', {
         'history': history
     })
